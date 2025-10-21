@@ -1,0 +1,275 @@
+<!DOCTYPE html> 
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giáng Sinh Vui Vẻ 🎄</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100%;
+    background: black;
+    color: white;
+    font-family: 'Comic Sans MS', sans-serif;
+  }
+
+  .snowflake, .snowman {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 10px;
+    user-select: none;
+    animation-name: fall;
+    animation-timing-function: linear;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh);
+      opacity: 0.8;
+    }
+  }
+
+  .countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 120px;
+    font-weight: bold;
+    color: #ff66cc;
+    display: none;
+    text-shadow: 0 0 20px #ff66cc;
+  }
+
+  .gift-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    background: red;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+    display: none;
+  }
+
+  .gift-box::before {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 180px;
+    background: gold;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .gift-box::after {
+    content: "";
+    position: absolute;
+    height: 45px;
+    width: 180px;
+    background: gold;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* 🌟 Chữ hướng dẫn trên hộp quà */
+  .gift-text {
+    position: absolute;
+    top: calc(50% - 140px);
+    left: 50%;
+    transform: translateX(-50%);
+    color: gold;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 15px #ff99ff, 0 0 25px red;
+    animation: blink 1s infinite alternate;
+    display: none;
+  }
+
+  @keyframes blink {
+    from {opacity: 1; transform: translateX(-50%) scale(1);}
+    to {opacity: 0.5; transform: translateX(-50%) scale(1.1);}
+  }
+
+  .card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 720px;
+    height: 180px;
+    background: pink;
+    border-radius: 30px;
+    border: 3px solid white;
+    box-shadow: 0 0 35px rgba(255,192,203,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    color: deeppink;
+    font-size: 10px;
+    font-weight: bold;
+    overflow: hidden;
+    letter-spacing: 6px;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .card span {
+    display: inline-block;
+    opacity: 0;
+    animation: showText 0.5s forwards;
+  }
+
+  @keyframes showText {
+    from {opacity: 0; transform: translateX(-15px);}
+    to {opacity: 1; transform: translateX(0);}
+  }
+
+  .heart {
+    position: absolute;
+    color: pink;
+    font-size: 24px;
+    animation: flyHeart 4s linear infinite;
+  }
+
+  @keyframes flyHeart {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 1;}
+    50% { transform: translate(60px, -100px) rotate(45deg); opacity: 0.8;}
+    100% { transform: translate(120px, -200px) rotate(90deg); opacity: 0;}
+  }
+</style>
+</head>
+<body>
+
+<!-- 🎵 Nhạc nền -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://files.catbox.moe/w40076.mp3" type="audio/mpeg">
+</audio>
+
+<div class="countdown" id="countdown">3</div>
+<div class="gift-text" id="giftText">ẤN VÀO QUÀ ĐI CẬU 🎁</div>
+<div class="gift-box" id="gift"></div>
+<div class="card" id="card"></div>
+
+<script>
+  /* 🔊 Phát nhạc khi click nếu bị chặn */
+  window.addEventListener('click', () => {
+    const music = document.getElementById('bgMusic');
+    if (music.paused) music.play();
+  });
+
+  /* ❄️ Tạo tuyết và người tuyết rơi */
+  function createSnowflakes() {
+    for (let i = 0; i < 10; i++) {
+      const snow = document.createElement('div');
+      snow.classList.add('snowflake');
+      snow.innerHTML = '❄️';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.fontSize = 15 + Math.random() * 10 + 'px';
+      snow.style.animationDuration = 5 + Math.random() * 5 + 's';
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 10000);
+    }
+
+    for (let i = 0; i < 5; i++) {
+      const man = document.createElement('div');
+      man.classList.add('snowman');
+      man.innerHTML = '⛄';
+      man.style.left = Math.random() * 100 + 'vw';
+      man.style.fontSize = 20 + Math.random() * 20 + 'px';
+      man.style.animationDuration = 6 + Math.random() * 5 + 's';
+      document.body.appendChild(man);
+      setTimeout(() => man.remove(), 10000);
+    }
+  }
+
+  setInterval(createSnowflakes, 1000);
+  createSnowflakes();
+
+  /* 🕒 Sau 5s bắt đầu đếm ngược */
+  setTimeout(() => {
+    const countdown = document.getElementById('countdown');
+    countdown.style.display = 'block';
+    let num = 3;
+    const timer = setInterval(() => {
+      countdown.textContent = num;
+      num--;
+      if (num < 0) {
+        clearInterval(timer);
+        countdown.style.display = 'none';
+        document.getElementById('gift').style.display = 'block';
+        document.getElementById('giftText').style.display = 'block';
+      }
+    }, 1000);
+  }, 5000);
+
+  /* 🎁 Click hộp quà mở thiệp + tung ảnh */
+  document.getElementById('gift').addEventListener('click', () => {
+    const gift = document.getElementById('gift');
+    const giftText = document.getElementById('giftText');
+    gift.style.display = 'none';
+    giftText.style.display = 'none';
+
+    const card = document.getElementById('card');
+    const text = "CẬU ƠI TỚ CHỈ MUỐN NÓI LÀ GIÁNG SINH VUI VẺ NHÉ CẬU ";
+    card.innerHTML = '';
+
+    text.split('').forEach((ch, i) => {
+      const span = document.createElement('span');
+      span.textContent = ch === ' ' ? '\u00A0' : ch;
+      span.style.animationDelay = (i * 0.15) + 's';
+      card.appendChild(span);
+    });
+    card.style.opacity = 1;
+
+    const imageSources = [
+      "https://i.postimg.cc/L5Q1BGFW/chiu.jpg",
+      "https://i.postimg.cc/KjpMrCyx/chiu2.jpg",
+      "https://i.postimg.cc/RhpHQ2zS/chiu3.jpg",
+      "https://i.postimg.cc/ZnsdFXhY/hinh-dong-giang-sinh-6.gif",
+    ];
+
+    for (let i = 0; i < 25; i++) {
+      const img = document.createElement('img');
+      img.src = imageSources[Math.floor(Math.random() * imageSources.length)];
+      img.style.position = 'fixed';
+      img.style.width = 80 + Math.random() * 50 + 'px';
+      img.style.left = '50%';
+      img.style.top = '50%';
+      img.style.transform = 'translate(-50%, -50%)';
+      img.style.opacity = '0.9';
+      img.style.transition = 'all 20s ease-out';
+      document.body.appendChild(img);
+
+      const xMove = (Math.random() - 0.5) * window.innerWidth;
+      const yMove = (Math.random() - 0.5) * window.innerHeight;
+
+      setTimeout(() => {
+        img.style.transform = `translate(${xMove}px, ${yMove}px) rotate(${Math.random()*720}deg)`;
+        img.style.opacity = '0';
+      }, 50);
+
+      setTimeout(() => img.remove(), 60000);
+    }
+
+    for (let i = 0; i < 15; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💗';
+      heart.style.left = (window.innerWidth / 2 - 50) + Math.random() * 100 + 'px';
+      heart.style.top = (window.innerHeight / 2 - 50) + Math.random() * 100 + 'px';
+      heart.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  });
+</script>
+</body>
+</html>
